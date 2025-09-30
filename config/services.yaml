@@ -1,0 +1,19 @@
+parameters:
+
+services:
+
+  _defaults:
+    autowire: true
+    autoconfigure: true
+
+  App\:
+    resource: '../src/'
+    exclude:
+      - '../src/DependencyInjection/'  # Configurazioni DI
+      - '../src/Entity/'               # Entità Doctrine (sono modelli dati)
+      - '../src/Kernel.php'           # Bootstrap Symfony
+
+  App\Service\WeatherService:
+    arguments:
+
+      $apiKey: '%env(OPENWEATHER_API_KEY)%'
