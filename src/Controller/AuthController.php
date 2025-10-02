@@ -56,8 +56,8 @@ class AuthController extends AbstractController
     {
         $data = json_decode($request->getContent(), true);
 
-        if (!$data || !isset($data['email']) || !isset($data['password'])) {
-            return $this->json(['error' => 'Email e password sono richiesti'], 400);
+        if (!$data || !isset($data['email']) || !isset($data['password']) || !isset($data['city'])) {
+            return $this->json(['error' => 'Email, password et ville sont requis'], 400);
         }
 
         // Verifica se l'utente esiste già
@@ -70,9 +70,7 @@ class AuthController extends AbstractController
         $user->setEmail($data['email']);
         $user->setPassword($passwordHasher->hashPassword($user, $data['password']));
         $user->setRoles(['ROLE_USER']);
-        if (isset($data['city']) && !empty($data['city'])) {
-            $user->setCity($data['city']);
-        }
+        $user->setCity($data['city']);
 
         $errors = $validator->validate($user);
         if (count($errors) > 0) {

@@ -12,3 +12,11 @@
 ###> lexik/jwt-authentication-bundle ###
 /config/jwt/*.pem
 ###< lexik/jwt-authentication-bundle ###
+
+# Documentation e file di test
+DOCUMENTATION.md
+POSTMAN_API_TESTS.md
+EcoGarden_API_Collection.json
+
+# Environment variables (secrets)
+/.env
